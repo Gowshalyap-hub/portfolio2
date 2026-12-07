@@ -1469,7 +1469,11 @@ export default class LandmarksAndArchitecture {
       metalMat: bronzeMat,
     });
     this._tagDestinationLandmark(awardCentre, 'achievements');
-    this._buildAchievementsInterior(awardCentre);
+    try {
+      this._buildAchievementsInterior(awardCentre);
+    } catch (err) {
+      console.error('[LandmarksAndArchitecture] AchievementsInterior failed:', err);
+    }
     this.group.add(awardCentre);
   }
 
