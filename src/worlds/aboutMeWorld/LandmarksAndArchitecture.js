@@ -1600,9 +1600,6 @@ export default class LandmarksAndArchitecture {
       screen.position.z = 0.09;
 
       group.add(frame, screen);
-      if (z.id === 'programming' || z.id === 'ml' || z.id === 'dl' || z.id === 'cv') {
-        group.lookAt(0, 2.3, 1.5);
-      }
       group.traverse((obj) => {
         if (!obj.isMesh) return;
         obj.userData.achievementsDisplayId = d.id;
