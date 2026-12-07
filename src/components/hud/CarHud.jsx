@@ -1,0 +1,278 @@
+import React from 'react';
+import { AnimatePresence } from 'framer-motion';
+import {
+  Globe,
+  Camera,
+  Car,
+  Gamepad2,
+  Sparkles,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  FastForward,
+} from 'lucide-react';
+import { DESTINATIONS, TRANSPORTS } from '../../data/portfolioData';
+import DestinationPanel from './DestinationPanel';
+
+const CAMERA_OPTIONS = [
+  { id: 'chase', label: 'Chase' },
+  { id: 'side', label: 'Side' },
+  { id: 'aerial', label: 'Aerial' },
+  { id: 'cockpit', label: 'Cockpit' },
+];
+
+export default function CarHud({
+  flightMode,
+  onToggleFlightMode,
+  cameraView,
+  onSelectCameraView,
+  autoCycleCamera,
+  onToggleAutoCycle,
+  telemetry,
+  targetDestination,
+  onSelectDestination,
+  onSkipTravel,
+  arrivedDestination,
+  onCloseDestinationPanel,
+  onReturnToEarth,
+  touchControlsRef,
+  reducedMotion,
+}) {
+  const carTransport = TRANSPORTS.find((t) => t.id === 'car') || TRANSPORTS[2];
+
+  const setTouch = (field, value) => {
+    if (!touchControlsRef?.current) return;
+    touchControlsRef.current[field] = value;
+  };
+
+  return (
+    <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-3 sm:p-5">
+      {/* Top Bar */}
+      <header className="flex flex-wrap items-start justify-between gap-2.5">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={onReturnToEarth}
+            className="glass-panel-light flex items-center gap-1.5 rounded-full border border-cyan-300/40 px-3.5 py-2 text-xs font-bold text-white transition-all hover:border-amber-300/75 hover:bg-blue-900/70 cursor-pointer"
+          >
+            <Globe className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+            <span>Back to Earth</span>
+          </button>
+
+          <div className="glass-panel-light flex items-center gap-2.5 rounded-full border border-cyan-300/25 px-3.5 py-1.5 text-[11px]">
+            <span className="inline-flex items-center gap-1.5 font-bold text-amber-300">
+              <Car className="h-3.5 w-3.5" aria-hidden="true" />
+              {telemetry.phase}
+            </span>
+            {targetDestination && (
+              <>
+                <span className="text-cyan-300/40">→</span>
+                <span className="font-semibold text-white">
+                  {targetDestination.subtitle}
+                </span>
+              </>
+            )}
+            <span className="hidden text-cyan-300/40 sm:inline">|</span>
+            <span className="font-mono-coord hidden text-sky-100 sm:inline">
+              {telemetry.speedKnots} KM/H
+            </span>
+          </div>
+
+          {!arrivedDestination && telemetry.phase !== 'Arrived' && (
+            <button
+              type="button"
+              onClick={onSkipTravel}
+              className="glass-panel-light flex items-center gap-1 rounded-full border border-amber-300/45 px-3 py-1.5 text-[11px] font-semibold text-amber-200 transition-colors hover:bg-amber-400/20 cursor-pointer"
+            >
+              <FastForward className="h-3 w-3" aria-hidden="true" />
+              <span>Skip Drive</span>
+            </button>
+          )}
+        </div>
+
+        {/* Top-Right: Auto/Manual & 4 Car Camera Views */}
+        <div className="pointer-events-auto flex flex-col items-end gap-2">
+          <div className="glass-panel-light flex items-center rounded-full border border-cyan-300/30 p-0.5">
+            <button
+              type="button"
+              onClick={() => onToggleFlightMode('auto')}
+              className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all cursor-pointer ${
+                flightMode === 'auto'
+                  ? 'bg-amber-400 text-blue-950 shadow'
+                  : 'text-sky-100 hover:text-white'
+              }`}
+            >
+              <Sparkles className="h-3 w-3" aria-hidden="true" />
+              <span>Auto</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onToggleFlightMode('manual')}
+              className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all cursor-pointer ${
+                flightMode === 'manual'
+                  ? 'bg-cyan-300 text-blue-950 shadow'
+                  : 'text-sky-100 hover:text-white'
+              }`}
+            >
+              <Gamepad2 className="h-3 w-3" aria-hidden="true" />
+              <span>Manual</span>
+            </button>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Car Camera Angles"
+            className="glass-panel-light flex flex-wrap items-center gap-1 rounded-2xl border border-cyan-300/25 px-2 py-1.5"
+          >
+            <Camera className="mx-1 h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+            {CAMERA_OPTIONS.map((cam) => {
+              const isActive = cameraView === cam.id;
+              return (
+                <button
+                  key={cam.id}
+                  type="button"
+                  onClick={() => onSelectCameraView(cam.id)}
+                  aria-pressed={isActive}
+                  className={`rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-sky-400/35 text-white ring-1 ring-cyan-300/80'
+                      : 'text-sky-100/85 hover:bg-white/10 hover:text-white'
+                  }`}
+                >
+                  {cam.label}
+                </button>
+              );
+            })}
+            {flightMode === 'auto' && (
+              <button
+                type="button"
+                onClick={onToggleAutoCycle}
+                className={`ml-0.5 rounded-xl border px-2 py-1 text-[10px] font-semibold transition-all cursor-pointer ${
+                  autoCycleCamera
+                    ? 'border-amber-300/60 bg-amber-400/20 text-amber-200'
+                    : 'border-white/15 text-sky-200/75 hover:text-white'
+                }`}
+              >
+                {autoCycleCamera ? 'Cycle: ON' : 'Cycle: OFF'}
+              </button>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Destination Arrival Panel */}
+      <div className="flex flex-1 items-end justify-end py-2 sm:items-center">
+        <AnimatePresence>
+          {arrivedDestination && (
+            <DestinationPanel
+              destination={arrivedDestination}
+              selectedTransport={carTransport}
+              travelMode
+              onSelectDestination={(dest) => {
+                onCloseDestinationPanel();
+                onSelectDestination(dest);
+              }}
+              onTransitToDestination={(dest) => {
+                onCloseDestinationPanel();
+                onSelectDestination(dest);
+              }}
+              onClose={onCloseDestinationPanel}
+              reducedMotion={reducedMotion}
+            />
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* Bottom Bar */}
+      <footer className="flex flex-col gap-2.5">
+        {flightMode === 'manual' && !arrivedDestination && (
+          <div className="flex items-end justify-between gap-4 lg:hidden">
+            <div className="pointer-events-auto glass-panel-light flex items-center gap-1.5 rounded-2xl p-1.5">
+              <button
+                type="button"
+                aria-label="Steer Left"
+                onPointerDown={() => setTouch('steer', 1)}
+                onPointerUp={() => setTouch('steer', 0)}
+                onPointerLeave={() => setTouch('steer', 0)}
+                onPointerCancel={() => setTouch('steer', 0)}
+                className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-950/65 text-cyan-200 active:bg-cyan-400/35"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Steer Right"
+                onPointerDown={() => setTouch('steer', -1)}
+                onPointerUp={() => setTouch('steer', 0)}
+                onPointerLeave={() => setTouch('steer', 0)}
+                onPointerCancel={() => setTouch('steer', 0)}
+                className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-950/65 text-cyan-200 active:bg-cyan-400/35"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="pointer-events-auto glass-panel-light flex flex-col gap-1.5 rounded-2xl p-1.5">
+              <button
+                type="button"
+                onPointerDown={() => setTouch('throttleDelta', 1)}
+                onPointerUp={() => setTouch('throttleDelta', 0)}
+                onPointerLeave={() => setTouch('throttleDelta', 0)}
+                onPointerCancel={() => setTouch('throttleDelta', 0)}
+                className="rounded-xl bg-amber-400/25 px-3.5 py-2 text-[11px] font-bold text-amber-200 active:bg-amber-400/50"
+              >
+                Accelerate
+              </button>
+              <button
+                type="button"
+                onPointerDown={() => setTouch('throttleDelta', -1)}
+                onPointerUp={() => setTouch('throttleDelta', 0)}
+                onPointerLeave={() => setTouch('throttleDelta', 0)}
+                onPointerCancel={() => setTouch('throttleDelta', 0)}
+                className="rounded-xl bg-blue-950/65 px-3.5 py-2 text-[11px] font-bold text-sky-200 active:bg-cyan-400/35"
+              >
+                Brake / Rev
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <nav
+            aria-label="Car Destinations"
+            className="pointer-events-auto glass-panel-light flex flex-wrap items-center gap-1 rounded-2xl border border-cyan-300/25 px-2.5 py-1.5"
+          >
+            <span className="mr-1 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+              <MapPin className="h-3 w-3" aria-hidden="true" />
+              <span className="hidden sm:inline">Drive To:</span>
+            </span>
+            {DESTINATIONS.map((dest) => {
+              const isTarget = targetDestination?.id === dest.id;
+              return (
+                <button
+                  key={dest.id}
+                  type="button"
+                  onClick={() => onSelectDestination(dest)}
+                  className={`rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                    isTarget
+                      ? 'bg-amber-400/25 text-amber-200 ring-1 ring-amber-300/70'
+                      : 'text-sky-100/90 hover:bg-white/10 hover:text-cyan-200'
+                  }`}
+                >
+                  {dest.subtitle}
+                </button>
+              );
+            })}
+          </nav>
+
+          {flightMode === 'manual' && (
+            <div className="pointer-events-auto glass-panel-light hidden rounded-full border border-cyan-300/25 px-3.5 py-1.5 text-[11px] text-sky-100 lg:block">
+              <span className="font-semibold text-cyan-200">Controls:</span>{' '}
+              W/S or ↑/↓ Gas/Brake · A/D or ←/→ Steer
+            </div>
+          )}
+        </div>
+      </footer>
+    </div>
+  );
+}
