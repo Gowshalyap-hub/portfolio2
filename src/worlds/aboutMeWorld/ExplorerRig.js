@@ -359,7 +359,14 @@ export default class ExplorerRig {
 
   async focusDestinationExterior(id) {
     if (!this.engine.camera) return;
-    const targetId = id || 'origin';
+    const EARTH_TO_DISTRICT = {
+      origin: 'origin',
+      'innovation-island': 'projects',
+      'tech-city': 'skills',
+      'achievement-mountain': 'achievements',
+      'contact-harbour': 'contact',
+    };
+    const targetId = EARTH_TO_DISTRICT[id] || id || 'origin';
     if (targetId === 'origin') {
       this.landmarks.setLandmarkHighlight(true);
       await this.engine.camera.flyTo({
