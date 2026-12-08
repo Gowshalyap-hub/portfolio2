@@ -357,6 +357,28 @@ export default class ExplorerRig {
     });
   }
 
+  async focusDestinationExterior(id) {
+    if (!this.engine.camera) return;
+    const targetId = id || 'origin';
+    if (targetId === 'origin') {
+      this.landmarks.setLandmarkHighlight(true);
+      await this.engine.camera.flyTo({
+        position: [82, LANDMARK_SITE.y + 32, LANDMARK_SITE.z + 115],
+        target: [LANDMARK_SITE.x, LANDMARK_SITE.y + 14, LANDMARK_SITE.z],
+        duration: 1.25,
+      });
+      return;
+    }
+    const view = ABOUT_ME_DISTRICT_VIEWS.find((district) => district.id === targetId);
+    if (!view) return;
+    this.landmarks.setLandmarkHighlight(false);
+    await this.engine.camera.flyTo({
+      position: view.pos,
+      target: view.target,
+      duration: 1.25,
+    });
+  }
+
   async focusDestination(id) {
     if (id === 'origin') return this.focusPavilion();
     if (id === 'projects') return this.enterProjectsInterior();

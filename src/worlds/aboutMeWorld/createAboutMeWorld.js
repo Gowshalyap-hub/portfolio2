@@ -67,6 +67,7 @@ export function createAboutMeWorld({ onReady, stage = 'Modern Island' } = {}) {
       explorer,
       focusPavilion: () => explorer.focusPavilion(),
       focusDestination: (id) => explorer.focusDestination(id),
+      focusDestinationExterior: (id) => explorer.focusDestinationExterior(id),
       focusTransportCentre: (id) => explorer.focusTransportCentre(id),
       setExploreMode: () => explorer.setExploreMode(),
       setJoystickInput: (x, y) => explorer.setJoystickInput(x, y),

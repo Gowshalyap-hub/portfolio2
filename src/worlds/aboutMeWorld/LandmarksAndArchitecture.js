@@ -1005,7 +1005,7 @@ export default class LandmarksAndArchitecture {
 
       const scrTex = new THREE.CanvasTexture(scrCanvas);
       scrTex.colorSpace = THREE.SRGBColorSpace;
-      scrTex.anisotropy = 8;
+      scrTex.anisotropy = 4;
       scrTex.minFilter = THREE.LinearMipmapLinearFilter;
       scrTex.magFilter = THREE.LinearFilter;
       this.textures.push(scrTex);
@@ -1582,7 +1582,7 @@ export default class LandmarksAndArchitecture {
 
       const tex = new THREE.CanvasTexture(c);
       tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 8;
+      tex.anisotropy = 4;
       tex.minFilter = THREE.LinearMipmapLinearFilter;
       tex.magFilter = THREE.LinearFilter;
       this.textures.push(tex);
@@ -2193,7 +2193,7 @@ export default class LandmarksAndArchitecture {
     pCtx2.fillRect(0, 0, 720, 900);
     const portraitTex = new THREE.CanvasTexture(portraitCanvas);
     portraitTex.colorSpace = THREE.SRGBColorSpace;
-    portraitTex.anisotropy = 8;
+    portraitTex.anisotropy = 4;
     this.textures.push(portraitTex);
 
     const portraitImg = new Image();
@@ -2378,7 +2378,7 @@ export default class LandmarksAndArchitecture {
 
       const scrTex = new THREE.CanvasTexture(scrCanvas);
       scrTex.colorSpace = THREE.SRGBColorSpace;
-      scrTex.anisotropy = 8;
+      scrTex.anisotropy = 4;
       scrTex.minFilter = THREE.LinearMipmapLinearFilter;
       scrTex.magFilter = THREE.LinearFilter;
       this.textures.push(scrTex);

@@ -118,7 +118,7 @@ export default class SurfaceArrivalController {
       duration: options.reducedMotion ? 3.5 : 7.5,
       camBack: 12.5,
       camUp: 4.8,
-      yOffset: 1.25,
+      yOffset: 1.45,
       onArrive: options.onArriveDestination,
       done: false,
     };

@@ -22,7 +22,6 @@ import TransportSelector from './components/TransportSelector';
 import AirplaneHud from './components/hud/AirplaneHud';
 import HelicopterHud from './components/hud/HelicopterHud';
 import CarHud from './components/hud/CarHud';
-import BusHud from './components/hud/BusHud';
 import TrainHud from './components/hud/TrainHud';
 import ShipHud from './components/hud/ShipHud';
 import AboutMeHud from './components/hud/AboutMeHud';
@@ -41,7 +40,6 @@ const TRANSPORT_BLURBS = {
   airplane: 'High-altitude jetliner cruising above the clouds.',
   train: 'Express rail gliding smoothly across continental tracks.',
   car: 'Coastal grand tourer built for open scenic highways.',
-  bus: 'Panorama sky coach for guided sightseeing loops.',
   helicopter: 'Aerial rotorcraft hovering with 360° terrain views.',
   ship: 'Ocean horizon cruiser sailing across deep blue seas.',
 };
@@ -107,8 +105,9 @@ export default function App() {
 
   const handleAirplaneArrival = useCallback(() => {
     setAirplaneLanded(true);
-    setArrivedDestination(targetDestinationRef.current);
-    setAboutMeDistrict('airport-runway');
+    const destId = targetDestinationRef.current?.id || 'origin';
+    setAboutMeDistrict(destId);
+    aboutMeControllerRef.current?.focusDestinationExterior?.(destId);
   }, []);
 
   airplaneRuntimeOptionsRef.current = {
@@ -222,7 +221,11 @@ export default function App() {
         pendingSurfaceArrivalRef.current = null;
         const arrivalOpts = {
           reducedMotion,
-          onArriveDestination: () => setArrivedDestination(targetDestinationRef.current),
+          onArriveDestination: () => {
+            const destId = targetDestinationRef.current?.id || 'origin';
+            setAboutMeDistrict(destId);
+            aboutMeControllerRef.current?.focusDestinationExterior?.(destId);
+          },
         };
         if (type === 'bus') aboutMeControllerRef.current.startBusArrival(arrivalOpts);
         else if (type === 'train') aboutMeControllerRef.current.startTrainArrival(arrivalOpts);
@@ -274,10 +277,10 @@ export default function App() {
         TRANSPORTS.find((transport) => transport.id === journeyTransportId) || selectedTransport
       );
       setActiveDestId(destination.id);
-      setAboutMeDistrict(route.terminal.id);
+      setAboutMeDistrict(destination.id);
       setIsAboutMeInfoOpen(false);
       setAboutMeZone(null);
-      setArrivedDestination(destination);
+      aboutMeControllerRef.current?.focusDestinationExterior?.(destination.id);
 
       if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
       if (reducedMotion || type !== 'car') {
@@ -526,7 +529,6 @@ export default function App() {
       {(worldMode === 'about-me' ||
         worldMode === 'airplane-island' ||
         worldMode === 'helicopter-island' ||
-        worldMode === 'bus' ||
         worldMode === 'train' ||
         worldMode === 'ship') && (
         <div className="fixed inset-0 z-0">
@@ -860,26 +862,6 @@ export default function App() {
         />
       )}
 
-      {/* ── PHASE 5: Bus Journey HUD ── */}
-      {worldMode === 'bus' && (
-        <BusHud
-          flightMode={flightMode}
-          onToggleFlightMode={setFlightMode}
-          cameraView={cameraView}
-          onSelectCameraView={handleSelectCameraView}
-          autoCycleCamera={autoCycleCamera}
-          onToggleAutoCycle={() => setAutoCycleCamera((prev) => !prev)}
-          telemetry={telemetry}
-          targetDestination={targetDestination}
-          onSelectDestination={handleSelectFlightDestination}
-          onSkipTravel={() => setSkipSignal((s) => s + 1)}
-          arrivedDestination={arrivedDestination}
-          onCloseDestinationPanel={() => setArrivedDestination(null)}
-          onReturnToEarth={handleReturnToEarth}
-          touchControlsRef={touchControlsRef}
-          reducedMotion={reducedMotion}
-        />
-      )}
 
       {/* ── PHASE 6: Train Journey HUD ── */}
       {worldMode === 'train' && (

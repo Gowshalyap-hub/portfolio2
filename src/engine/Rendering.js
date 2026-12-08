@@ -63,6 +63,9 @@ export default class Rendering {
   resize() {
     if (!this.renderer) return;
     this.renderer.setPixelRatio(Math.min(this.viewport.pixelRatio || 1, 1.5));
+    if (this.renderer.shadowMap) {
+      this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    }
     this.renderer.setSize(this.viewport.width, this.viewport.height, false);
   }
 

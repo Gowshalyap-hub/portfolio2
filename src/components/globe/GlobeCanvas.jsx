@@ -5,7 +5,6 @@ import EarthGlobe from './EarthGlobe';
 import AirplaneWorldScene from '../world/AirplaneWorldScene';
 import HelicopterWorldScene from '../world/HelicopterWorldScene';
 import CarWorldScene from '../world/CarWorldScene';
-import BusWorldScene from '../world/BusWorldScene';
 import TrainWorldScene from '../world/TrainWorldScene';
 import ShipWorldScene from '../world/ShipWorldScene';
 import AboutMeIslandScene from '../world/AboutMeIslandScene';
@@ -123,7 +122,6 @@ export default function GlobeCanvas({
   const isAirplaneActive = worldMode === 'airplane';
   const isHelicopterActive = worldMode === 'helicopter';
   const isCarActive = worldMode === 'car';
-  const isBusActive = worldMode === 'bus';
   const isTrainActive = worldMode === 'train';
   const isShipActive = worldMode === 'ship';
   const isAboutMeActive = worldMode === 'about-me';
@@ -131,7 +129,6 @@ export default function GlobeCanvas({
     isAirplaneActive ||
     isHelicopterActive ||
     isCarActive ||
-    isBusActive ||
     isTrainActive ||
     isShipActive ||
     isAboutMeActive;
@@ -203,21 +200,6 @@ export default function GlobeCanvas({
                 skipSignal={skipSignal}
                 onArriveDestination={onArriveDestination}
                 onBeginFinalApproach={onBeginCarFinalApproach}
-                onTelemetryUpdate={onTelemetryUpdate}
-                touchControlsRef={touchControlsRef}
-                reducedMotion={reducedMotion}
-              />
-            ) : isBusActive ? (
-              <BusWorldScene
-                flightMode={flightMode}
-                cameraView={cameraView}
-                autoCycleCamera={autoCycleCamera}
-                onCameraCycleChange={onCameraCycleChange}
-                targetDestination={targetDestination}
-                isDestinationPanelOpen={isDestinationPanelOpen}
-                skipSignal={skipSignal}
-                onArriveDestination={onArriveDestination}
-                onBeginFinalApproach={onBeginBusFinalApproach}
                 onTelemetryUpdate={onTelemetryUpdate}
                 touchControlsRef={touchControlsRef}
                 reducedMotion={reducedMotion}

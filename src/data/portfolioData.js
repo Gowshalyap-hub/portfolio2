@@ -49,16 +49,6 @@ export const TRANSPORTS = [
     previewTag: 'Open Road',
   },
   {
-    id: 'bus',
-    name: 'Bus',
-    image: '/images/vehicle-bus.jpg',
-    modeLabel: 'Panorama Sky Coach',
-    routeVerb: 'Touring',
-    cruisingStat: 'Guided Loop',
-    arrivalText: 'Next stop reached — destination preview is ready.',
-    previewTag: 'Guided Tour',
-  },
-  {
     id: 'helicopter',
     name: 'Helicopter',
     image: '/images/vehicle-helicopter.jpg',
