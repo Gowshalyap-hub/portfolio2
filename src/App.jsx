@@ -25,6 +25,7 @@ import CarHud from './components/hud/CarHud';
 import TrainHud from './components/hud/TrainHud';
 import ShipHud from './components/hud/ShipHud';
 import AboutMeHud from './components/hud/AboutMeHud';
+import TransportLoadingOverlay from './components/hud/TransportLoadingOverlay';
 import ProjectsHud from './components/hud/ProjectsHud';
 import DestinationPanel from './components/hud/DestinationPanel';
 
@@ -57,6 +58,11 @@ export default function App() {
   const [autoCycleCamera, setAutoCycleCamera] = useState(true);
   const [targetDestination, setTargetDestination] = useState(DESTINATIONS[0]);
   const [arrivedDestination, setArrivedDestination] = useState(null);
+  const [showTransitOverlay, setShowTransitOverlay] = useState(false);
+
+  useEffect(() => {
+    setShowTransitOverlay(worldMode === 'about-me');
+  }, [worldMode]);
   const [airplaneLanded, setAirplaneLanded] = useState(false);
   const [skipSignal, setSkipSignal] = useState(0);
   const [isAboutMeInfoOpen, setIsAboutMeInfoOpen] = useState(false);
@@ -732,19 +738,6 @@ export default function App() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </motion.button>
 
-                <motion.button
-                  type="button"
-                  onClick={handleEnterAboutMe}
-                  initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  whileHover={reducedMotion ? undefined : { scale: 1.03 }}
-                  whileTap={reducedMotion ? undefined : { scale: 0.97 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  className="pointer-events-auto glass-panel flex items-center gap-2 rounded-full border border-cyan-300/45 px-5 py-3 text-xs font-bold uppercase tracking-wider text-cyan-100 shadow-xl transition hover:border-amber-300/70 hover:text-white cursor-pointer sm:py-3.5"
-                >
-                  <MapPin className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
-                  <span>About Me Island</span>
-                </motion.button>
               </div>
 
               <p className="mt-2 hidden text-[11px] font-medium tracking-wide text-sky-100/80 drop-shadow sm:block">
@@ -794,6 +787,15 @@ export default function App() {
                     </p>
                   </motion.div>
                 </AnimatePresence>
+
+                <div className="mt-2 border-t border-white/10 pt-2 text-[10.5px] leading-snug text-sky-100/85">
+                  <p className="font-semibold text-cyan-200">How to Explore:</p>
+                  <p className="mt-0.5">1. Choose your transport above.</p>
+                  <p>2. Pick a destination or click EXPLORE MY WORLD →</p>
+                  <p className="mt-1.5 italic text-amber-200/90">
+                    “Ready to explore my world—pick your ride, chart a destination, and step into every story I&apos;ve built.”
+                  </p>
+                </div>
               </div>
             </motion.div>
           </footer>
@@ -942,28 +944,6 @@ export default function App() {
         />
       )}
 
-      {(worldMode === 'about-me' || worldMode === 'airplane-island') && arrivedDestination && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-3 z-40 flex justify-center px-3 sm:bottom-4">
-          <div className="pointer-events-auto w-full max-w-[460px]">
-            <DestinationPanel
-              destination={arrivedDestination}
-              selectedTransport={selectedTransport}
-              travelMode={selectedTransport.id}
-              onSelectDestination={(destination) => {
-                setTargetDestination(destination);
-                setActiveDestId(destination.id);
-                setArrivedDestination(destination);
-              }}
-              onTransitToDestination={(destination) => {
-                enterTravelWorld(selectedTransport.id, destination);
-              }}
-              onClose={() => setArrivedDestination(null)}
-              reducedMotion={reducedMotion}
-            />
-          </div>
-        </div>
-      )}
-
       {/* ── Native Three.js Projects World HUD ── */}
       {worldMode === 'projects' && (
         <ProjectsHud
@@ -1024,6 +1004,15 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <TransportLoadingOverlay
+        visible={showTransitOverlay && worldMode === 'about-me'}
+        transportId={selectedTransport?.id || 'airplane'}
+        transportName={selectedTransport?.name || 'Airplane'}
+        destinationId={targetDestination?.id || 'origin'}
+        destinationName={targetDestination?.subtitle || targetDestination?.name || 'About Me'}
+        onSkip={() => setShowTransitOverlay(false)}
+      />
     </div>
   );
 }

@@ -23,7 +23,7 @@ export const ABOUT_ME_DISTRICT_VIEWS = [
   DEFAULT_ABOUT_ME_VIEW,
   { id: 'city', label: 'City Centre', pos: [18, 24, 220], target: [15, 28, 95] },
   { id: 'residential', label: 'Residential', pos: [-145, 36, 245], target: [-235, 16, 155] },
-  { id: 'landmark', label: 'Landmark', pos: [58, 42, 6], target: [0, 22, -72] },
+  { id: 'landmark', label: 'About Me', pos: [58, 42, 6], target: [0, 22, -72] },
   {
     id: 'projects',
     label: 'Projects',
