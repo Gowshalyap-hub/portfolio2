@@ -17,8 +17,10 @@ function EarthGlobeFallback3D() {
   });
   return (
     <>
-      <ambientLight intensity={0.45} />
-      <directionalLight position={[6, 4, 5]} intensity={2} />
+      <ambientLight intensity={1.15} />
+      <hemisphereLight args={['#e0f2fe', '#1e3a8a', 0.85]} />
+      <directionalLight position={[6, 4, 5]} intensity={1.6} />
+      <directionalLight position={[-6, -2, -5]} intensity={0.95} color="#bae6fd" />
       <mesh ref={ref}>
         <sphereGeometry args={[2.15, 36, 36]} />
         <meshStandardMaterial color="#1d4ed8" roughness={0.75} metalness={0.1} />

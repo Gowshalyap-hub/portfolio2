@@ -249,9 +249,10 @@ export default function EarthGlobe({
   return (
     <>
       {/* Realistic Sunlight & Soft Atmospheric Fill */}
-      <directionalLight position={[7, 4, 5]} intensity={2.45} color="#fff9f0" castShadow />
-      <hemisphereLight args={['#bae6fd', '#0f172a', 0.42]} />
-      <ambientLight intensity={0.18} color="#dbeafe" />
+      <directionalLight position={[7, 4, 5]} intensity={1.85} color="#fff9f0" castShadow />
+      <directionalLight position={[-7, -2, -5]} intensity={1.05} color="#bae6fd" />
+      <hemisphereLight args={['#e0f2fe', '#1e3a8a', 0.9]} />
+      <ambientLight intensity={1.1} color="#e0f2fe" />
 
       <group position={[0, isCompact ? 0.12 : -0.05, 0]} rotation={[0.2, -1.15, 0.06]}>
         <Suspense fallback={<EarthLoadingFallback radius={EARTH_RADIUS} />}>
