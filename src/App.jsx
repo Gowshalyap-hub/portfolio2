@@ -20,7 +20,6 @@ import { createAboutMeWorld } from './worlds/aboutMeWorld/createAboutMeWorld';
 import { createProjectsWorld } from './worlds/projectsWorld/createProjectsWorld';
 import TransportSelector from './components/TransportSelector';
 import AirplaneHud from './components/hud/AirplaneHud';
-import HelicopterHud from './components/hud/HelicopterHud';
 import CarHud from './components/hud/CarHud';
 import TrainHud from './components/hud/TrainHud';
 import ShipHud from './components/hud/ShipHud';
@@ -107,6 +106,32 @@ export default function App() {
     return () => {
       if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
     };
+  }, []);
+
+  const handleSkipVoyageToIsland = useCallback(() => {
+    if (transitionTimerRef.current) {
+      clearTimeout(transitionTimerRef.current);
+      transitionTimerRef.current = null;
+    }
+    const dest = targetDestinationRef.current || DESTINATIONS[0];
+    setShowTransitOverlay(false);
+    setArrivedDestination(null);
+    setWorldMode('about-me');
+    setActiveDestId(dest.id);
+    setAboutMeDistrict(dest.id);
+    setIsAboutMeInfoOpen(false);
+    let attempts = 0;
+    const focusTimer = setInterval(() => {
+      attempts += 1;
+      if (aboutMeControllerRef.current?.focusDestinationExterior) {
+        clearInterval(focusTimer);
+        setShowTransitOverlay(false);
+        aboutMeControllerRef.current.focusDestinationExterior(dest.id);
+      } else if (attempts >= 30) {
+        clearInterval(focusTimer);
+        setShowTransitOverlay(false);
+      }
+    }, 100);
   }, []);
 
   const handleAirplaneArrival = useCallback(() => {
@@ -822,26 +847,6 @@ export default function App() {
         />
       )}
 
-      {/* ── PHASE 3: Helicopter Flight HUD ── */}
-      {(worldMode === 'helicopter' || worldMode === 'helicopter-island') && (
-        <HelicopterHud
-          flightMode={flightMode}
-          onToggleFlightMode={setFlightMode}
-          cameraView={cameraView}
-          onSelectCameraView={handleSelectCameraView}
-          autoCycleCamera={autoCycleCamera}
-          onToggleAutoCycle={() => setAutoCycleCamera((prev) => !prev)}
-          telemetry={telemetry}
-          targetDestination={targetDestination}
-          onSelectDestination={handleSelectFlightDestination}
-          onSkipTravel={() => setSkipSignal((s) => s + 1)}
-          arrivedDestination={arrivedDestination}
-          onCloseDestinationPanel={() => setArrivedDestination(null)}
-          onReturnToEarth={handleReturnToEarth}
-          touchControlsRef={touchControlsRef}
-          reducedMotion={reducedMotion}
-        />
-      )}
 
       {/* ── PHASE 4: Car Driving HUD ── */}
       {worldMode === 'car' && (
@@ -855,7 +860,7 @@ export default function App() {
           telemetry={telemetry}
           targetDestination={targetDestination}
           onSelectDestination={handleSelectFlightDestination}
-          onSkipTravel={() => setSkipSignal((s) => s + 1)}
+          onSkipTravel={handleSkipVoyageToIsland}
           arrivedDestination={arrivedDestination}
           onCloseDestinationPanel={() => setArrivedDestination(null)}
           onReturnToEarth={handleReturnToEarth}
@@ -877,7 +882,7 @@ export default function App() {
           telemetry={telemetry}
           targetDestination={targetDestination}
           onSelectDestination={handleSelectFlightDestination}
-          onSkipTravel={() => setSkipSignal((s) => s + 1)}
+          onSkipTravel={handleSkipVoyageToIsland}
           arrivedDestination={arrivedDestination}
           onCloseDestinationPanel={() => setArrivedDestination(null)}
           onReturnToEarth={handleReturnToEarth}
@@ -898,7 +903,7 @@ export default function App() {
           telemetry={telemetry}
           targetDestination={targetDestination}
           onSelectDestination={handleSelectFlightDestination}
-          onSkipTravel={() => setSkipSignal((s) => s + 1)}
+          onSkipTravel={handleSkipVoyageToIsland}
           arrivedDestination={arrivedDestination}
           onCloseDestinationPanel={() => setArrivedDestination(null)}
           onReturnToEarth={handleReturnToEarth}
@@ -1004,6 +1009,19 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {(worldMode === 'airplane' ||
+        worldMode === 'car' ||
+        worldMode === 'train' ||
+        worldMode === 'ship') && (
+        <button
+          type="button"
+          onClick={handleSkipVoyageToIsland}
+          className="fixed right-4 top-4 z-50 flex items-center gap-2 rounded-full border border-amber-300/70 bg-slate-900/90 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-amber-200 shadow-2xl backdrop-blur-md transition hover:bg-amber-400/25 hover:text-white cursor-pointer"
+        >
+          <span>Skip Voyage →</span>
+        </button>
+      )}
 
       <TransportLoadingOverlay
         visible={showTransitOverlay && worldMode === 'about-me'}

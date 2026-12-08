@@ -19,11 +19,6 @@ import {
   advanceAirplaneLanding,
   createAirplaneLandingState,
 } from './airplaneLanding';
-import {
-  advanceHelicopterLanding,
-  createHelicopterLandingState,
-  HELICOPTER_LANDING,
-} from './helicopterLanding';
 
 const FLIGHT_MODEL_SCALE = 0.041;
 const FLIGHT_MODEL_POSITION = new THREE.Vector3(0, -0.35, -0.35);
@@ -1278,8 +1273,8 @@ export default class LandmarksAndArchitecture {
       { id: 'ml', title: '2. MACHINE LEARNING', status: 'Used in Projects', items: 'scikit-learn · Random Forest · XGBoost · LightGBM', accent: '#10b981', pos: [-1.5, 2.3, -6.76], rotY: 0.18 },
       { id: 'dl', title: '3. DEEP LEARNING', status: 'Currently Exploring', items: 'Neural Networks · Model Architectures', accent: '#a855f7', pos: [1.5, 2.3, -6.76], rotY: -0.18 },
       { id: 'cv', title: '4. COMPUTER VISION', status: 'Used in Projects', items: 'YOLO Object Detection · Image Processing', accent: '#f59e0b', pos: [4.32, 2.3, -5.7], rotY: -0.54 },
-      { id: 'nlp', title: '5. NATURAL LANGUAGE', status: 'Currently Exploring', items: 'NLP · Chatbot Integration', accent: '#ec4899', pos: [8.2, 2.3, -4.5], rotY: -1.15 },
-      { id: 'genai', title: '6. GENERATIVE AI', status: 'Currently Exploring', items: 'Generative Models · AI Recommendations', accent: '#67e8f9', pos: [8.2, 2.3, 1.2], rotY: -1.57 },
+      { id: 'nlp', title: '5. NATURAL LANGUAGE', status: 'Currently Exploring', items: 'NLP · Chatbot Integration', accent: '#ec4899', pos: [6.2, 2.3, -3.2], rotY: -1.15 },
+      { id: 'genai', title: '6. GENERATIVE AI', status: 'Currently Exploring', items: 'Generative Models · AI Recommendations', accent: '#67e8f9', pos: [6.2, 2.3, 0.8], rotY: -1.57 },
     ];
 
     zones.forEach((z) => {
@@ -2960,29 +2955,17 @@ export default class LandmarksAndArchitecture {
     );
     this.group.add(hp);
 
-    // 3. CENTRAL BUS TERMINAL (BUS_TERMINAL_SITE: 150, 8.5, 188)
+    // 3. MODERN GLASS PLAZA (Replaces former Bus Terminal at BUS_TERMINAL_SITE)
     const bt = new THREE.Group();
     const btY = sampleWorldHeight(BUS_TERMINAL_SITE.x, BUS_TERMINAL_SITE.z);
     bt.position.set(BUS_TERMINAL_SITE.x, btY, BUS_TERMINAL_SITE.z);
-    const btApron = new THREE.Mesh(new THREE.BoxGeometry(44, 0.4, 38), asphaltMat);
-    btApron.position.y = 0.2;
-    btApron.receiveShadow = true;
-    const btConcourse = new THREE.Mesh(new THREE.BoxGeometry(36, 5.8, 10), glassMat);
-    btConcourse.position.set(0, 3.1, -12);
-    btConcourse.castShadow = true;
-    const btCanopy = new THREE.Mesh(new THREE.BoxGeometry(40, 0.7, 18), steelMat);
-    btCanopy.position.set(0, 6.4, -7);
-    btCanopy.castShadow = true;
-    bt.add(btApron, btConcourse, btCanopy);
-
-    for (let bx = -15; bx <= 15; bx += 6) {
-      const bayLine = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.05, 11), stripeYellow);
-      bayLine.position.set(bx, 0.43, 2);
-      bt.add(bayLine);
-    }
+    const btPlaza = new THREE.Mesh(new THREE.BoxGeometry(44, 0.4, 38), concreteMat);
+    btPlaza.position.y = 0.2;
+    btPlaza.receiveShadow = true;
     bt.add(
-      normalizeAndPlaceGLB(lib.bus, { targetHeight: 3.6, position: [-9, 0.4, 3], rotationY: 0 }),
-      normalizeAndPlaceGLB(lib.bus, { targetHeight: 3.6, position: [9, 0.4, 3], rotationY: 0 })
+      btPlaza,
+      normalizeAndPlaceGLB(lib.building1Large, { targetHeight: 22, position: [-10, 0.4, -2], rotationY: 0 }),
+      normalizeAndPlaceGLB(lib.building2Large, { targetHeight: 26, position: [10, 0.4, -2], rotationY: Math.PI })
     );
     this.group.add(bt);
 
@@ -3482,10 +3465,7 @@ export default class LandmarksAndArchitecture {
     }
 
     this.stopHelicopterArrival();
-    this.helicopterArrival = createHelicopterLandingState(
-      options.startingPose,
-      this.helipadBaseY
-    );
+    this.helicopterArrival = null;
     this.helicopterArrivalOptions = options;
     this.helicopterFlightMode = options.flightMode === 'manual' ? 'manual' : 'auto';
     this.helicopterCameraView = options.cameraView || 'chase';
@@ -3703,7 +3683,7 @@ export default class LandmarksAndArchitecture {
     if (this.helicopterFlightMode === 'manual' && state.phase !== 'Arrived') {
       this._advanceManualHelicopter(delta);
     } else {
-      advanceHelicopterLanding(state, delta, this.helicopterReducedMotion);
+      return;
       this.helicopterRotorRpm = state.rotorRpm;
     }
 
