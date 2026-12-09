@@ -1269,10 +1269,10 @@ export default class LandmarksAndArchitecture {
 
     // 6 Wall-Mounted Exhibition Zones
     const zones = [
-      { id: 'programming', title: '1. PROGRAMMING', status: 'Used in Projects', items: 'Python · Flask · FastAPI · Flutter · SQLite', accent: '#38bdf8', pos: [-3.6, 2.2, -4.0], rotY: 0.45 },
-      { id: 'ml', title: '2. MACHINE LEARNING', status: 'Used in Projects', items: 'scikit-learn · Random Forest · XGBoost · LightGBM', accent: '#10b981', pos: [-1.2, 2.2, -4.8], rotY: 0.15 },
-      { id: 'dl', title: '3. DEEP LEARNING', status: 'Currently Exploring', items: 'Neural Networks · Model Architectures', accent: '#a855f7', pos: [1.2, 2.2, -4.8], rotY: -0.15 },
-      { id: 'cv', title: '4. COMPUTER VISION', status: 'Used in Projects', items: 'YOLO Object Detection · Image Processing', accent: '#f59e0b', pos: [3.6, 2.2, -4.0], rotY: -0.45 },
+      { id: 'programming', title: '1. PROGRAMMING', status: 'Used in Projects', items: 'Python · Flask · FastAPI · Flutter · SQLite', accent: '#38bdf8', pos: [-5.8, 2.2, -3.2], rotY: 0.45 },
+      { id: 'ml', title: '2. MACHINE LEARNING', status: 'Used in Projects', items: 'scikit-learn · Random Forest · XGBoost · LightGBM', accent: '#10b981', pos: [-2.2, 2.2, -5.8], rotY: 0.15 },
+      { id: 'dl', title: '3. DEEP LEARNING', status: 'Currently Exploring', items: 'Neural Networks · Model Architectures', accent: '#a855f7', pos: [2.2, 2.2, -5.8], rotY: -0.15 },
+      { id: 'cv', title: '4. COMPUTER VISION', status: 'Used in Projects', items: 'YOLO Object Detection · Image Processing', accent: '#f59e0b', pos: [5.8, 2.2, -3.2], rotY: -0.45 },
       { id: 'nlp', title: '5. NATURAL LANGUAGE', status: 'Currently Exploring', items: 'NLP · Chatbot Integration', accent: '#ec4899', pos: [6.2, 2.3, -3.2], rotY: -1.15 },
       { id: 'genai', title: '6. GENERATIVE AI', status: 'Currently Exploring', items: 'Generative Models · AI Recommendations', accent: '#67e8f9', pos: [6.2, 2.3, 0.8], rotY: -1.57 },
     ];
@@ -1300,8 +1300,21 @@ export default class LandmarksAndArchitecture {
       ctx.font = 'bold 20px system-ui, sans-serif';
       ctx.fillText(z.status.toUpperCase(), 256, 132);
       ctx.fillStyle = '#f8fafc';
-      ctx.font = '21px system-ui, sans-serif';
-      ctx.fillText(z.items, 256, 200);
+      ctx.font = '20px system-ui, sans-serif';
+      const words = z.items.split(' ');
+      let line = '';
+      let ly = 195;
+      words.forEach((w) => {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > 430 && line) {
+          ctx.fillText(line, 256, ly);
+          line = w;
+          ly += 28;
+        } else {
+          line = test;
+        }
+      });
+      if (line) ctx.fillText(line, 256, ly);
       ctx.fillStyle = '#64748b';
       ctx.font = '18px system-ui, sans-serif';
       ctx.fillText('Click to inspect zone', 256, 268);

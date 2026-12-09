@@ -123,3 +123,11 @@
     transform: none;
   }
 }
+
+.glass-panel,
+.glass-panel-light {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
