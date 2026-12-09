@@ -2557,22 +2557,6 @@ export default class LandmarksAndArchitecture {
           }),
       },
       {
-        x: 78,
-        z: 168,
-        hw: 13,
-        hd: 12,
-        rot: -0.1,
-        build: () =>
-          createTerracedGardenTower({
-            width: 22,
-            depth: 20,
-            height: 68,
-            glassMat: makeGlassMat(champagneTex),
-            trimMat: bronzeTrim,
-            podiumMat: podiumLight,
-          }),
-      },
-      {
         x: -34,
         z: 162,
         hw: 13,
@@ -3029,38 +3013,7 @@ export default class LandmarksAndArchitecture {
     rs.add(stationHall, footbridge);
     this.group.add(rs);
 
-    // 5. MULTI-LEVEL CAR PARKING GARAGE (City Centre Block: 56, 174)
-    if (
-      !this.planner ||
-      this.planner.placeValidated(
-        CAR_PARKING_SITE.x,
-        CAR_PARKING_SITE.z,
-        15,
-        13,
-        'parking-garage'
-      )
-    ) {
-      const pg = new THREE.Group();
-      const pgY = sampleWorldHeight(CAR_PARKING_SITE.x, CAR_PARKING_SITE.z);
-      pg.position.set(CAR_PARKING_SITE.x, pgY, CAR_PARKING_SITE.z);
-      for (let lvl = 0; lvl < 3; lvl += 1) {
-        const deck = new THREE.Mesh(new THREE.BoxGeometry(26, 0.6, 22), concreteMat);
-        deck.position.y = lvl * 4.2 + 0.3;
-        deck.castShadow = true;
-        deck.receiveShadow = true;
-        const parapet = new THREE.Mesh(
-          new THREE.BoxGeometry(26.4, 1.0, 22.4),
-          new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.7 })
-        );
-        parapet.position.y = lvl * 4.2 + 1.0;
-        pg.add(deck, parapet);
-      }
-      pg.add(
-        normalizeAndPlaceGLB(lib.car, { targetHeight: 1.5, position: [-5, 8.8, 2], rotationY: 0.4 }),
-        normalizeAndPlaceGLB(lib.car, { targetHeight: 1.5, position: [5, 0.65, -4], rotationY: -0.2 })
-      );
-      this.group.add(pg);
-    }
+    // (Multi-level car parking garage at CAR_PARKING_SITE removed to keep car parking entrance open)
 
   }
 
