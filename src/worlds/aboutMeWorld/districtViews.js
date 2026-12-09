@@ -51,6 +51,7 @@ export const ABOUT_ME_DISTRICT_VIEWS = [
   { id: 'harbour', label: 'Harbour & Waterfront', pos: [215, 42, 485], target: [85, 10, 340] },
   { id: 'street', label: 'Street Level', pos: [15, 13, 225], target: [28, 26, 95] },
   { id: 'mountains', label: 'Mountain & Park', pos: [-75, 86, 45], target: [-185, 42, -235] },
+  { id: 'kids-park', label: 'Kids Park', pos: [152, 42, 242], target: [152, 2, 186] },
 ];
 
 export const ABOUT_ME_TRANSPORT_CENTRE_VIEWS = [

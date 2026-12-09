@@ -70,16 +70,13 @@ export default class LivingEntities {
         }
       });
       const mixer = new THREE.AnimationMixer(char);
-      const clip = mode === 'idle' ? idleClip : walkClip;
+      const clip = idleClip;
       if (clip) mixer.clipAction(clip).play();
       this.mixers.push(mixer);
 
-      if (mode === 'walk') {
-        this.walkers.push({ mesh: char, center, radius, speed, phase });
-      } else {
-        char.position.set(...pos);
-        char.rotation.y = rotY;
-      }
+      const p = pos || center;
+      if (p) char.position.set(...p);
+      char.rotation.y = rotY;
       this.group.add(char);
     };
 

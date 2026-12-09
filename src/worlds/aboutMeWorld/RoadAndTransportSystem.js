@@ -483,7 +483,7 @@ export default class RoadAndTransportSystem {
       { x: -30, z: 192, w: 72, d: 90 },
       { x: 60, z: 192, w: 72, d: 90 },
       { x: 150, z: 82, w: 68, d: 86 },
-      { x: 150, z: 192, w: 68, d: 90 },
+      { x: 150, z: 184, w: 68, d: 72 },
       { x: 235, z: 82, w: 62, d: 80 },
       { x: 235, z: 188, w: 62, d: 84 },
     ].forEach((blk) => {
