@@ -818,7 +818,7 @@ export default class RoadAndTransportSystem {
 
       const y = sampleRoadSurfaceY(p.x, p.z, this.bridges) + 0.38;
       v.mesh.position.set(p.x, y, p.z);
-      v.mesh.rotation.y = Math.atan2(tan.x * dirSign, tan.z * dirSign) + Math.PI;
+      v.mesh.rotation.y = Math.atan2(tan.x * dirSign, tan.z * dirSign);
     }
   }
 
