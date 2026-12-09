@@ -151,6 +151,11 @@ export default class ExplorerRig {
       this.raycaster.setFromCamera(this.pointerNDC, this.engine.camera.instance);
       const hits = this.raycaster.intersectObjects(this.landmarks.clickableMeshes, false);
       const hitObj = hits[0]?.object;
+      const playgroundEquipmentId = hitObj?.userData?.playgroundEquipmentId;
+      if (playgroundEquipmentId && this.landmarks.playground) {
+        this.landmarks.playground.triggerById(playgroundEquipmentId);
+        return;
+      }
       const interiorDisplayId = hitObj?.userData?.interiorDisplayId;
       if (interiorDisplayId) {
         window.dispatchEvent(

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { ChildrensPlayground } from './ChildrensPlayground.js';
 import {
   AIRPORT_SITE,
   ACHIEVEMENTS_SITE,
@@ -3100,6 +3101,19 @@ export default class LandmarksAndArchitecture {
       );
     }
 
+    // 5. Interactive 3D Children's Playground in the empty square plot (x = 152, z = 186)
+    const pgY = sampleWorldHeight(152, 186);
+    this.playground = new ChildrensPlayground(152, pgY, 186);
+    east.add(this.playground.group);
+    this.playground.colliders.forEach((c) => {
+      this.buildingObstacles.push({ x: c.x, z: c.z, radius: c.radius, maxY: pgY + 4.0 });
+    });
+    this.playground.group.traverse((child) => {
+      if (child.isMesh && child.userData?.playgroundEquipmentId) {
+        this.clickableMeshes.push(child);
+      }
+    });
+
     this.group.add(east);
   }
 
@@ -3775,6 +3789,7 @@ export default class LandmarksAndArchitecture {
     }
     this._updateAirplaneArrival(delta);
     this._updateHelicopterArrival(delta);
+    this.playground?.update(delta);
   }
 
   setStaticCruiseShipVisible(visible) {
