@@ -274,7 +274,7 @@ const CONTACT_DISPLAY_DATA = {
     title: 'Resume / CV',
     accent: 'text-emerald-300 border-emerald-400/40',
     description:
-      'Gowshalya P · B.E. CSE (AI & ML) · 9.1 CGPA · 250+ LeetCode · 1050+ SkillRack · Patent Filed · NPTEL Elite Silver (Python).',
+      'Gowshalya P · B.E. CSE (AI & ML) · 9.1 CGPA · 315+ LeetCode · 1200+ SkillRack · Patent Filed · NPTEL Elite Silver (Python).',
     url: '/assets/Gowshalya_P_Resume.pdf',
     urlLabel: 'Download Resume',
     isDownload: true,
@@ -337,7 +337,7 @@ const ACHIEVEMENT_DISPLAY_DATA = {
       'CGPA: 9.2 (2nd Year / 4th Semester) · 9.1 CGPA on Resume',
       'Academic Rank: 2nd Rank in 1st Semester & 2nd Rank in 2nd Semester',
       'Schooling: HSC 95.5% (2024–2025) & SSLC 94.5% (2022–2023) — Dr. V. Gengusamy Naidu Matric. Hr. Sec. School',
-      'Problem Solving: 250+ LeetCode problems & 1050+ SkillRack problems solved',
+      'Problem Solving: 315+ LeetCode problems & 1200+ SkillRack problems solved',
     ],
   },
   'project-milestones': {
