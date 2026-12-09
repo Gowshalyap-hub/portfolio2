@@ -1269,10 +1269,10 @@ export default class LandmarksAndArchitecture {
 
     // 6 Wall-Mounted Exhibition Zones
     const zones = [
-      { id: 'programming', title: '1. PROGRAMMING', status: 'Used in Projects', items: 'Python · Flask · FastAPI · Flutter · SQLite', accent: '#38bdf8', pos: [-4.76, 2.2, -4.07], rotY: 0.84 },
-      { id: 'ml', title: '2. MACHINE LEARNING', status: 'Used in Projects', items: 'scikit-learn · Random Forest · XGBoost · LightGBM', accent: '#10b981', pos: [-1.77, 2.2, -5.95], rotY: 0.28 },
-      { id: 'dl', title: '3. DEEP LEARNING', status: 'Currently Exploring', items: 'Neural Networks · Model Architectures', accent: '#a855f7', pos: [1.77, 2.2, -5.95], rotY: -0.28 },
-      { id: 'cv', title: '4. COMPUTER VISION', status: 'Used in Projects', items: 'YOLO Object Detection · Image Processing', accent: '#f59e0b', pos: [4.76, 2.2, -4.07], rotY: -0.84 },
+      { id: 'programming', title: '1. PROGRAMMING', status: 'Used in Projects', items: 'Python · Flask · FastAPI · Flutter · SQLite', accent: '#38bdf8', pos: [-5.55, 2.2, -5.5], rotY: 0 },
+      { id: 'ml', title: '2. MACHINE LEARNING', status: 'Used in Projects', items: 'scikit-learn · Random Forest · XGBoost · LightGBM', accent: '#10b981', pos: [-1.85, 2.2, -5.5], rotY: 0 },
+      { id: 'dl', title: '3. DEEP LEARNING', status: 'Currently Exploring', items: 'Neural Networks · Model Architectures', accent: '#a855f7', pos: [1.85, 2.2, -5.5], rotY: 0 },
+      { id: 'cv', title: '4. COMPUTER VISION', status: 'Used in Projects', items: 'YOLO Object Detection · Image Processing', accent: '#f59e0b', pos: [5.55, 2.2, -5.5], rotY: 0 },
       { id: 'nlp', title: '5. NATURAL LANGUAGE', status: 'Currently Exploring', items: 'NLP · Chatbot Integration', accent: '#ec4899', pos: [6.2, 2.3, -3.2], rotY: -1.15 },
       { id: 'genai', title: '6. GENERATIVE AI', status: 'Currently Exploring', items: 'Generative Models · AI Recommendations', accent: '#67e8f9', pos: [6.2, 2.3, 0.8], rotY: -1.57 },
     ];
