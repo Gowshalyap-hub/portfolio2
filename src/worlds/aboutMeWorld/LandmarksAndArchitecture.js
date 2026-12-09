@@ -1275,10 +1275,10 @@ export default class LandmarksAndArchitecture {
 
     // 6 Wall-Mounted Exhibition Zones
     const zones = [
-      { id: 'programming', title: '1. PROGRAMMING', status: 'Used in Projects', items: 'Python · Flask · FastAPI · Flutter · SQLite', accent: '#38bdf8', pos: [-5.3, 2.2, -4.8], rotY: 0.72 },
-      { id: 'ml', title: '2. MACHINE LEARNING', status: 'Used in Projects', items: 'scikit-learn · Random Forest · XGBoost · LightGBM', accent: '#10b981', pos: [-1.9, 2.2, -6.9], rotY: 0.24 },
-      { id: 'dl', title: '3. DEEP LEARNING', status: 'Currently Exploring', items: 'Neural Networks · Model Architectures', accent: '#a855f7', pos: [1.9, 2.2, -6.9], rotY: -0.24 },
-      { id: 'cv', title: '4. COMPUTER VISION', status: 'Used in Projects', items: 'YOLO Object Detection · Image Processing', accent: '#f59e0b', pos: [4.3, 2.2, -5.6], rotY: -0.58 },
+      { id: 'programming', title: '1. PROGRAMMING', status: 'Used in Projects', items: 'Python · Flask · FastAPI · Flutter · SQLite', accent: '#38bdf8', pos: [-1.35, 2.2, -7.2], rotY: 0 },
+      { id: 'ml', title: '2. MACHINE LEARNING', status: 'Used in Projects', items: 'scikit-learn · Random Forest · XGBoost · LightGBM', accent: '#10b981', pos: [1.35, 2.2, -7.2], rotY: 0 },
+      { id: 'dl', title: '3. DEEP LEARNING', status: 'Currently Exploring', items: 'Neural Networks · Model Architectures', accent: '#a855f7', pos: [-3.2, 2.2, -4.6], rotY: 0 },
+      { id: 'cv', title: '4. COMPUTER VISION', status: 'Used in Projects', items: 'YOLO Object Detection · Image Processing', accent: '#f59e0b', pos: [3.2, 2.2, -4.6], rotY: 0 },
       { id: 'nlp', title: '5. NATURAL LANGUAGE', status: 'Currently Exploring', items: 'NLP · Chatbot Integration', accent: '#ec4899', pos: [6.2, 2.3, -3.2], rotY: -1.15 },
       { id: 'genai', title: '6. GENERATIVE AI', status: 'Currently Exploring', items: 'Generative Models · AI Recommendations', accent: '#67e8f9', pos: [6.2, 2.3, 0.8], rotY: -1.57 },
     ];
@@ -1288,7 +1288,7 @@ export default class LandmarksAndArchitecture {
       group.position.set(...z.pos);
       group.rotation.y = z.rotY;
 
-      const frame = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.2, 0.14), glassMat);
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.6, 0.14), glassMat);
       const c = document.createElement('canvas');
       c.width = 512;
       c.height = 320;
