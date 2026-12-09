@@ -29,7 +29,7 @@ export default function TransportSelector({
       </div>
 
       {/* 3 Columns × 2 Rows Image Cards */}
-      <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+      <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
         {TRANSPORTS.map((transport) => {
           const isSelected = selectedTransport.id === transport.id;
 

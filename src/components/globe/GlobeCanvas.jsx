@@ -3,7 +3,6 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Globe, Plane } from 'lucide-react';
 import EarthGlobe from './EarthGlobe';
 import AirplaneWorldScene from '../world/AirplaneWorldScene';
-import HelicopterWorldScene from '../world/HelicopterWorldScene';
 import CarWorldScene from '../world/CarWorldScene';
 import TrainWorldScene from '../world/TrainWorldScene';
 import ShipWorldScene from '../world/ShipWorldScene';
@@ -122,14 +121,12 @@ export default function GlobeCanvas({
   }, []);
 
   const isAirplaneActive = worldMode === 'airplane';
-  const isHelicopterActive = worldMode === 'helicopter';
   const isCarActive = worldMode === 'car';
   const isTrainActive = worldMode === 'train';
   const isShipActive = worldMode === 'ship';
   const isAboutMeActive = worldMode === 'about-me';
   const isTravelActive =
     isAirplaneActive ||
-    isHelicopterActive ||
     isCarActive ||
     isTrainActive ||
     isShipActive ||
@@ -172,21 +169,6 @@ export default function GlobeCanvas({
                 onArriveDestination={onArriveDestination}
                 onBeginFinalApproach={onBeginFinalApproach}
                 onSelectDestination={onSelectDestination}
-                onTelemetryUpdate={onTelemetryUpdate}
-                touchControlsRef={touchControlsRef}
-                reducedMotion={reducedMotion}
-              />
-            ) : isHelicopterActive ? (
-              <HelicopterWorldScene
-                flightMode={flightMode}
-                cameraView={cameraView}
-                autoCycleCamera={autoCycleCamera}
-                onCameraCycleChange={onCameraCycleChange}
-                targetDestination={targetDestination}
-                isDestinationPanelOpen={isDestinationPanelOpen}
-                skipSignal={skipSignal}
-                onArriveDestination={onArriveDestination}
-                onBeginFinalApproach={onBeginHelicopterFinalApproach}
                 onTelemetryUpdate={onTelemetryUpdate}
                 touchControlsRef={touchControlsRef}
                 reducedMotion={reducedMotion}

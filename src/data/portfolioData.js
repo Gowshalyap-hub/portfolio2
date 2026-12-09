@@ -49,16 +49,6 @@ export const TRANSPORTS = [
     previewTag: 'Open Road',
   },
   {
-    id: 'helicopter',
-    name: 'Helicopter',
-    image: '/images/vehicle-helicopter.jpg',
-    modeLabel: 'Summit Sky Rotor',
-    routeVerb: 'Ascending',
-    cruisingStat: 'Aerial Perspective',
-    arrivalText: 'Hovering above your selected destination preview.',
-    previewTag: 'Aerial View',
-  },
-  {
     id: 'ship',
     name: 'Ship',
     image: '/images/vehicle-ship.jpg',

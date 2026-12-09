@@ -646,7 +646,6 @@ export default class RoadAndTransportSystem {
     };
 
     addVehicle(normalizeVeh(ferrariGltf.scene, 1.45), 0, 0.15, 0.024, 2.3);
-    addVehicle(normalizeVeh(busGltf.scene, 3.2), 1, 0.45, 0.016, -2.3);
     addVehicle(createModernSedan('#f8fafc'), 0, 0.65, -0.02, -2.3);
     addVehicle(createModernSedan('#0ea5e9'), 1, 0.18, 0.022, 2.3);
     addVehicle(createModernSedan('#1e293b'), 2, 0.3, 0.032, 2.1);
@@ -819,7 +818,7 @@ export default class RoadAndTransportSystem {
 
       const y = sampleRoadSurfaceY(p.x, p.z, this.bridges) + 0.38;
       v.mesh.position.set(p.x, y, p.z);
-      v.mesh.rotation.y = Math.atan2(tan.x * dirSign, tan.z * dirSign);
+      v.mesh.rotation.y = Math.atan2(tan.x * dirSign, tan.z * dirSign) + Math.PI;
     }
   }
 

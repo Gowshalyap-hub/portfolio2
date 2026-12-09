@@ -599,15 +599,6 @@ export default function AboutMeHud({
               <Compass className="h-3.5 w-3.5 text-cyan-300" />
               <span>Explore Freely</span>
             </button>
-
-            <button
-              type="button"
-              onClick={onQuickTravel}
-              className="btn-gold flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider shadow-lg cursor-pointer"
-            >
-              <Zap className="h-3.5 w-3.5" />
-              <span>Quick Travel</span>
-            </button>
           </div>
         </header>
       </div>
@@ -892,8 +883,8 @@ export default function AboutMeHud({
                 : activeZone.label}
             </span>
           )}
-          <p className="glass-panel rounded-full px-3.5 py-1.5 text-[10px] font-medium text-sky-100/90 sm:text-[11px]">
-            Drag to Rotate · Scroll / Pinch to Zoom · WASD / Arrows to Explore · Click Landmark to Focus
+          <p className="glass-panel fixed bottom-3 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan-300/40 bg-slate-900/85 px-4 py-1.5 text-[11px] font-semibold text-sky-50 shadow-xl backdrop-blur-md">
+            Drag &amp; Rotate · Scroll / Pinch to Zoom to Explore All Details · Click Any Board
           </p>
         </div>
       </footer>

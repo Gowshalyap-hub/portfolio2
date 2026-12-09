@@ -227,10 +227,10 @@ export default function TransportLoadingOverlay({
           </div>
         </div>
 
-        {/* Bottom Bar: Tip + Progress + Audio + Skip */}
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          {showTip ? (
-            <div className="flex max-w-md items-start gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-[11px] text-slate-200">
+        {/* Bottom Bar: Centered Tip */}
+        {showTip && (
+          <div className="mt-4 flex items-center justify-center">
+            <div className="flex w-full items-start gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-[11px] text-slate-200">
               <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
               <p className="flex-1 leading-snug">{TIPS[tipIndex]}</p>
               <button
@@ -242,30 +242,8 @@ export default function TransportLoadingOverlay({
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
-          ) : (
-            <div />
-          )}
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setAudioOn((v) => !v)}
-              className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:bg-white/10 cursor-pointer"
-            >
-              {audioOn ? <Volume2 className="h-3.5 w-3.5 text-emerald-300" /> : <VolumeX className="h-3.5 w-3.5 text-slate-400" />}
-              <span>Ambient Audio: {audioOn ? 'ON' : 'OFF'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onSkip}
-              className="flex items-center gap-1.5 rounded-full border border-amber-400/50 bg-amber-400/20 px-4 py-1.5 text-[11px] font-bold text-amber-100 transition hover:bg-amber-400/30 cursor-pointer"
-            >
-              <FastForward className="h-3.5 w-3.5" />
-              <span>Skip transition once ready</span>
-            </button>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
