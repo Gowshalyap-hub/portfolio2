@@ -1246,9 +1246,15 @@ export default class LandmarksAndArchitecture {
       clearcoat: 1.0,
     });
 
-    const floor = new THREE.Mesh(new THREE.BoxGeometry(22, 0.08, 16), floorMat);
+    const floor = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 10.5, 0.1, 48), floorMat);
     floor.receiveShadow = true;
-    interior.add(floor);
+    const floorRing = new THREE.Mesh(
+      new THREE.RingGeometry(4.2, 4.45, 48),
+      new THREE.MeshStandardMaterial({ color: '#38bdf8', emissive: '#0284c7', emissiveIntensity: 0.75 })
+    );
+    floorRing.rotation.x = -Math.PI / 2;
+    floorRing.position.y = 0.06;
+    interior.add(floor, floorRing);
 
     const mainLight = new THREE.PointLight('#d1fae5', 2.6, 28, 1.4);
     mainLight.position.set(0, 6.8, 0);
@@ -1269,10 +1275,10 @@ export default class LandmarksAndArchitecture {
 
     // 6 Wall-Mounted Exhibition Zones
     const zones = [
-      { id: 'programming', title: '1. PROGRAMMING', status: 'Used in Projects', items: 'Python · Flask · FastAPI · Flutter · SQLite', accent: '#38bdf8', pos: [-5.55, 2.2, -5.5], rotY: 0 },
-      { id: 'ml', title: '2. MACHINE LEARNING', status: 'Used in Projects', items: 'scikit-learn · Random Forest · XGBoost · LightGBM', accent: '#10b981', pos: [-1.85, 2.2, -5.5], rotY: 0 },
-      { id: 'dl', title: '3. DEEP LEARNING', status: 'Currently Exploring', items: 'Neural Networks · Model Architectures', accent: '#a855f7', pos: [1.85, 2.2, -5.5], rotY: 0 },
-      { id: 'cv', title: '4. COMPUTER VISION', status: 'Used in Projects', items: 'YOLO Object Detection · Image Processing', accent: '#f59e0b', pos: [5.55, 2.2, -5.5], rotY: 0 },
+      { id: 'programming', title: '1. PROGRAMMING', status: 'Used in Projects', items: 'Python · Flask · FastAPI · Flutter · SQLite', accent: '#38bdf8', pos: [-5.3, 2.2, -4.8], rotY: 0.72 },
+      { id: 'ml', title: '2. MACHINE LEARNING', status: 'Used in Projects', items: 'scikit-learn · Random Forest · XGBoost · LightGBM', accent: '#10b981', pos: [-1.9, 2.2, -6.9], rotY: 0.24 },
+      { id: 'dl', title: '3. DEEP LEARNING', status: 'Currently Exploring', items: 'Neural Networks · Model Architectures', accent: '#a855f7', pos: [1.9, 2.2, -6.9], rotY: -0.24 },
+      { id: 'cv', title: '4. COMPUTER VISION', status: 'Used in Projects', items: 'YOLO Object Detection · Image Processing', accent: '#f59e0b', pos: [5.3, 2.2, -4.8], rotY: -0.72 },
       { id: 'nlp', title: '5. NATURAL LANGUAGE', status: 'Currently Exploring', items: 'NLP · Chatbot Integration', accent: '#ec4899', pos: [6.2, 2.3, -3.2], rotY: -1.15 },
       { id: 'genai', title: '6. GENERATIVE AI', status: 'Currently Exploring', items: 'Generative Models · AI Recommendations', accent: '#67e8f9', pos: [6.2, 2.3, 0.8], rotY: -1.57 },
     ];
@@ -1503,9 +1509,15 @@ export default class LandmarksAndArchitecture {
       clearcoat: 1.0,
     });
 
-    const floor = new THREE.Mesh(new THREE.BoxGeometry(22, 0.08, 16), floorMat);
+    const floor = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 10.5, 0.1, 48), floorMat);
     floor.receiveShadow = true;
-    interior.add(floor);
+    const floorRing = new THREE.Mesh(
+      new THREE.RingGeometry(4.2, 4.45, 48),
+      new THREE.MeshStandardMaterial({ color: '#38bdf8', emissive: '#0284c7', emissiveIntensity: 0.75 })
+    );
+    floorRing.rotation.x = -Math.PI / 2;
+    floorRing.position.y = 0.06;
+    interior.add(floor, floorRing);
 
     const warmLight = new THREE.PointLight('#fef3c7', 2.8, 28, 1.4);
     warmLight.position.set(0, 6.8, 0);
