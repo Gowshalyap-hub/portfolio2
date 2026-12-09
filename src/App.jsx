@@ -1010,19 +1010,6 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {(worldMode === 'airplane' ||
-        worldMode === 'car' ||
-        worldMode === 'train' ||
-        worldMode === 'ship') && (
-        <button
-          type="button"
-          onClick={handleSkipVoyageToIsland}
-          className="fixed right-4 top-4 z-50 flex items-center gap-2 rounded-full border border-amber-300/70 bg-slate-900/90 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-amber-200 shadow-2xl backdrop-blur-md transition hover:bg-amber-400/25 hover:text-white cursor-pointer"
-        >
-          <span>Skip Voyage →</span>
-        </button>
-      )}
-
       <TransportLoadingOverlay
         visible={showTransitOverlay && worldMode === 'about-me'}
         transportId={selectedTransport?.id || 'airplane'}
